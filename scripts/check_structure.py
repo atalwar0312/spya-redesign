@@ -16,7 +16,7 @@ REQUIRED = {
     "community.html", "about.html", "calendar.html", "404.html",
     "baseball.html", "basketball.html", "cheer.html", "field-hockey.html",
     "football.html", "lacrosse.html", "nfl-flag.html", "soccer.html",
-    "softball.html",
+    "softball.html", "es.html",
 }
 
 class PageParser(HTMLParser):
@@ -58,8 +58,9 @@ for file in PAGES:
         issues.append(f"{file.name}: expected one h1, got {parsed.h1}")
     if parsed.titles != 1:
         issues.append(f"{file.name}: expected one title, got {parsed.titles}")
-    if parsed.lang != "en":
-        issues.append(f"{file.name}: expected html lang=en")
+    expected_lang = "es" if file.name == "es.html" else "en"
+    if parsed.lang != expected_lang:
+        issues.append(f"{file.name}: expected html lang={expected_lang}")
 
 for name, page in pages.items():
     for tag, value in page.refs:
