@@ -66,7 +66,7 @@ Every sports page should be treated as a guide, not as a guarantee that registra
 
 The site includes an **English / Español** language selector. The **Español** link opens [SPYA's Spanish-language family guide](https://atalwar0312.github.io/spya-redesign/es.html), hosted directly on GitHub Pages. This avoids the unreliable Google Translate website-proxy URL that previously showed “Can't translate this page.”
 
-The guide provides Spanish summaries of SPYA's nine sports, registration information, financial assistance, community programs, and contact details. **It is not a complete translation of all 17 English pages.** Individual sport-detail pages, linked PDF documents, and TeamSnap forms may remain in English.
+The guide provides Spanish summaries of SPYA's nine sports, registration information, financial assistance, community programs, and contact details. Each English page's Español control opens the relevant section of the Spanish guide in one click; sports cards inside the guide remain in Spanish and jump to Spanish program summaries. Detailed English sources open separately and are clearly labeled. **It is not a complete translation of all 17 English pages.** Individual sport-detail pages, linked PDF documents, and TeamSnap forms may remain in English.
 
 The original SPYA site and English program materials are authoritative for dates, availability, requirements, and policies. Families can also use their browser's built-in translation feature when reading detailed English pages.
 
