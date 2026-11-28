@@ -33,7 +33,7 @@ NAME_EXCEPTIONS = {
     "Bulls", "Dolphins", "Venom", "Wolverines", "Fluffy Unicorns", "Eagles",
     "David Kentner", "Jonas Toliver", "Bret Spangler", "Krissi Godusky",
     "Grasshopper", "Mini-Scoopers", "Senior Legion", "Lacrosse",
-    "Allentown, PA 18069", "360 Grange Road", "SPYA.org",
+    "Allentown, PA 18069", "360 Grange Road", "360 Grange Road · Allentown, PA 18069", "SPYA.org",
 }
 missing = set()
 
@@ -106,7 +106,9 @@ def translate_page(source):
     page = source.name
     en = source.read_text(encoding="utf-8")
     # Translate text, retaining identical tag structure and image placements.
-    es = re.sub(r">([^<>]+)<", translated_text, en)
+    # Preserve inline CSS/JS verbatim; only translate user-visible text nodes.
+    fragments = re.split(r"(<(?:style|script)\\b[^>]*>[\\s\\S]*?<\\/(?:style|script)>)", en, flags=re.IGNORECASE)
+    es = "".join(fragment if re.match(r"<(?:style|script)\\b", fragment, re.IGNORECASE) else re.sub(r">([^<>]+)<", translated_text, fragment) for fragment in fragments)
     es = translate_attributes(es)
 
     # Same page in English/Spanish, never a third-party proxy and never a detour.
