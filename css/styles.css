@@ -99,3 +99,7 @@ header{background:rgba(253,253,250,.97);backdrop-filter:blur(14px)}
 @media(max-width:760px){.header-inner{justify-content:space-between}.language-switch{order:2;margin-left:auto}.menu-toggle{order:3}.nav{order:4;gap:8px 19px}.language-switch .language-link{min-height:33px;padding:6px 9px}}
 @media(max-width:400px){.language-switch{gap:1px;padding:3px}.language-switch .language-link{font-size:.71rem;padding:6px}.brand span{font-size:.68rem}}
 @media(prefers-reduced-motion:reduce){.language-switch .language-link{transition:none}}
+
+/* Verified seasonal information cards */
+.program-update{border-left:3px solid var(--red);background:var(--soft);padding:14px 18px;border-radius:0 10px 10px 0;font-size:.94rem;line-height:1.7;margin:0 0 28px}
+.program-update strong{color:var(--ink)}
