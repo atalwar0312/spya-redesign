@@ -96,6 +96,16 @@ def translate_attributes(document):
         "South Parkland’s 2023 Senior Legion championship team": "Equipo campeón Senior Legion de South Parkland en 2023",
         "SPYA Spring 2026 NFL Flag champions": "Equipo campeón de fútbol bandera NFL de SPYA, primavera de 2026",
         "SPYA 7/8 team — 2022 Lehigh Valley Box League champions": "Equipo de lacrosse 7/8 de SPYA, campeón de la liga de Lehigh Valley en 2022",
+        "SPYA Eagles ticket raffle flyer. Two winners receive four tickets each in Section 107, Row 17. Drawing November 8. Consult TeamSnap for full entry terms.": "Folleto del sorteo de entradas de los Eagles de SPYA. Dos ganadores recibirán cuatro entradas cada uno, sección 107, fila 17. Sorteo el 8 de noviembre. Consulta las condiciones en TeamSnap.",
+        "Baseball program sponsor logo published by SPYA": "Logotipo de patrocinador del programa de béisbol publicado por SPYA",
+        "SPYA’s published map of softball fields at Springhouse Middle School": "Mapa de los campos de sóftbol de SPYA en Springhouse Middle School",
+        "Bulls — Spring 2026 15U Champions": "Bulls, campeones 15U de primavera de 2026",
+        "Dolphins — Spring 2026 13U (A) Champions": "Dolphins, campeones 13U (A) de primavera de 2026",
+        "Venom — Spring 2026 13U (B) Champions": "Venom, campeones 13U (B) de primavera de 2026",
+        "Wolverines — Spring 2026 11U Champions": "Wolverines, campeones 11U de primavera de 2026",
+        "Venom — Spring 2026 9U Champions": "Venom, campeones 9U de primavera de 2026",
+        "Fluffy Unicorns — Spring 2026 7U (A) Champions": "Fluffy Unicorns, campeones 7U (A) de primavera de 2026",
+        "Eagles — Spring 2026 7U (B) Champions": "Eagles, campeones 7U (B) de primavera de 2026",
     }
     for en, es in alt_translations.items():
         document = document.replace('alt="' + en + '"', 'alt="' + es + '"')
