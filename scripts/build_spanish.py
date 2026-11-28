@@ -182,7 +182,7 @@ redirect = '''<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SPYA en español</title>
 <link rel="canonical" href="es/index.html"></head>
-<body><p>La página en español se ha trasladado.
+<body><h1>SPYA en español</h1><p>La página en español se ha trasladado.
 <a href="es/index.html">Abrir SPYA en español</a>.</p></body></html>'''
 (DEST / "es.html").write_text(redirect, encoding="utf-8")
 print(f"PASS: generated {len(ENGLISH_PAGES)} Spanish mirrors with matching media and contact URLs.")
