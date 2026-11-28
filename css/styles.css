@@ -122,3 +122,14 @@ header{background:rgba(253,253,250,.97);backdrop-filter:blur(14px)}
 @media(max-width:760px){.spanish-sports-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.spanish-action-grid{grid-template-columns:1fr}}
 @media(max-width:460px){.spanish-sports-grid{grid-template-columns:1fr}.spanish-sports-grid a{padding:17px}}
 @media(prefers-reduced-motion:reduce){.spanish-sports-grid a{transition:none}}
+
+/* Spanish guide: clear section navigation and anchor targeting. */
+.spanish-program-details{margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1.8rem}
+.spanish-program-details>h3{font-size:1.5rem}
+.spanish-program-detail{scroll-margin-top:115px;border-top:1px solid var(--line);padding:1.3rem 0}
+.spanish-program-detail h4{font-size:1.16rem;margin:0 0 .45rem;color:var(--ink)}
+.spanish-program-detail p{margin-bottom:.6rem}
+.spanish-program-detail a{font-size:.88rem;color:var(--red);font-weight:650}
+.spanish-page .brand,.spanish-page .nav a{scroll-margin-top:115px}
+.spanish-page section[id]{scroll-margin-top:115px}
+@media(prefers-reduced-motion:reduce){.spanish-program-detail{scroll-behavior:auto}}
