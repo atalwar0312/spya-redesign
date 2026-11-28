@@ -88,3 +88,14 @@ header{background:rgba(253,253,250,.97);backdrop-filter:blur(14px)}
 /* Update 7: uniform navigation links, with no Registration pill. */
 .nav a[href="registration.html"]{border:0;border-bottom:2px solid transparent;border-radius:0;padding:10px 0;background:transparent;color:inherit}
 .nav a[href="registration.html"][aria-current="page"]{border-bottom-color:var(--red);color:var(--red)}
+
+/* Bilingual navigation — quiet, readable, consistent with the SPYA design. */
+.language-switch{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;margin-left:4px;padding:5px;border:1px solid var(--line);border-radius:999px;background:#fff;line-height:1.2}
+.language-switch .language-link{display:inline-flex;justify-content:center;align-items:center;min-height:34px;padding:7px 11px;border:0;border-radius:999px;text-decoration:none;font-size:.76rem;font-weight:700;white-space:nowrap;color:var(--muted);transition:background .2s ease,color .2s ease}
+.language-switch .language-link.is-current{background:var(--ink);color:#fff}
+.language-switch .language-link:not(.is-current):hover{background:var(--soft);color:var(--red)}
+.language-switch .language-link:focus-visible{outline:3px solid #176bb2;outline-offset:2px}
+@media(max-width:1100px){.header-inner{gap:15px}.nav{gap:16px}.language-switch{margin-left:0}}
+@media(max-width:760px){.header-inner{justify-content:space-between}.language-switch{order:2;margin-left:auto}.menu-toggle{order:3}.nav{order:4;gap:8px 19px}.language-switch .language-link{min-height:33px;padding:6px 9px}}
+@media(max-width:400px){.language-switch{gap:1px;padding:3px}.language-switch .language-link{font-size:.71rem;padding:6px}.brand span{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){.language-switch .language-link{transition:none}}
