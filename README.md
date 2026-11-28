@@ -64,11 +64,13 @@ Every sports page should be treated as a guide, not as a guarantee that registra
 
 ## Language options
 
-The site includes an **English / Español** language selector. The **Español** link opens [SPYA's Spanish-language family guide](https://atalwar0312.github.io/spya-redesign/es.html), hosted directly on GitHub Pages. This avoids the unreliable Google Translate website-proxy URL that previously showed “Can't translate this page.”
+The site now has a **complete Spanish-language mirror** of the English website: the same 17 pages, layout, sports cards, photos, registration buttons, forms, external resources, and email addresses.
 
-The guide provides Spanish summaries of SPYA's nine sports, registration information, financial assistance, community programs, and contact details. **It is not a complete translation of all 17 English pages.** Individual sport-detail pages, linked PDF documents, and TeamSnap forms may remain in English.
+The source pages remain in `pages/`. During publishing, `scripts/build_spanish.py` generates matching Spanish pages into `dist/es/` using curated text in `data/spanish-*.json`. The selector opens the corresponding page directly, with no Google Translate proxy or second language selection required. Internal links within the Spanish version remain in Spanish. The `es.html` legacy address redirects to `es/index.html`.
 
-The original SPYA site and English program materials are authoritative for dates, availability, requirements, and policies. Families can also use their browser's built-in translation feature when reading detailed English pages.
+**Important:** Official program names, addresses, email addresses and destination URLs remain unchanged. External services such as TeamSnap and PDF resources may appear in English because they are operated separately. SPYA's official website remains the source of truth for enrollment details.
+
+Run `python3 scripts/stage_site.py` and `python3 scripts/check_structure.py` to build and check both languages before publishing. The build stops if it encounters visible English text without a Spanish translation, rather than silently leaving untranslated content.
 
 ## Design philosophy
 

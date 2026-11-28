@@ -94,3 +94,34 @@ if issues:
     sys.exit(1)
 print(f"PASS: {len(PAGES)} HTML pages; essential pages, page titles, headings, and local asset references.")
 print("Note: external links, visual layouts, browser interactivity and accessibility conformance require manual testing.")
+
+
+# Every English content page must have a matching Spanish mirror.
+english = sorted(p for p in PAGES if p.name != "es.html")
+for source in english:
+    translated = ROOT / "es" / source.name
+    if not translated.is_file():
+        issues.append(f"Missing Spanish page: es/{source.name}")
+        continue
+    current = "es/" + source.name
+    parser = PageParser()
+    parser.feed(translated.read_text(encoding="utf-8"))
+    if parser.lang != "es" or parser.h1 != 1 or parser.titles != 1:
+        issues.append(f"{current}: invalid Spanish document structure")
+    original_emails = sorted(url for _,url in pages[source.name].refs if url.startswith("mailto:"))
+    spanish_emails = sorted(url for _,url in parser.refs if url.startswith("mailto:"))
+    if original_emails != spanish_emails:
+        issues.append(f"{current}: email addresses differ from English source")
+    for tag, url in parser.refs:
+        parsed_url = urlsplit(url)
+        if parsed_url.scheme or parsed_url.netloc or not parsed_url.path:
+            continue
+        target = (ROOT / "es" / unquote(parsed_url.path)).resolve()
+        if not target.is_file():
+            issues.append(f"{current}: broken local URL {url}")
+if issues:
+    print("Spanish mirror validation FAILED:")
+    for issue in issues:
+        print(" -", issue)
+    sys.exit(1)
+print(f"PASS: {len(english)} complete Spanish mirror pages, with email addresses and local references verified.")
