@@ -122,3 +122,12 @@ header{background:rgba(253,253,250,.97);backdrop-filter:blur(14px)}
 @media(max-width:760px){.spanish-sports-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.spanish-action-grid{grid-template-columns:1fr}}
 @media(max-width:460px){.spanish-sports-grid{grid-template-columns:1fr}.spanish-sports-grid a{padding:17px}}
 @media(prefers-reduced-motion:reduce){.spanish-sports-grid a{transition:none}}
+
+/* Fall champions: newest results above the historical photo gallery. */
+.fall-champions{padding:20px 0 42px;margin-bottom:35px;border-bottom:1px solid var(--line)}
+.fall-champions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fall-champions-grid article{display:flex;flex-direction:column;gap:6px;padding:22px 24px;background:white;border:1px solid var(--line);border-radius:12px}
+.fall-champions-grid strong{font-size:1.15rem;color:var(--ink)}
+.fall-champions-grid span{font-size:.83rem;color:var(--muted)}
+@media(max-width:760px){.fall-champions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.fall-champions-grid{grid-template-columns:1fr}}
