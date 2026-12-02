@@ -44,7 +44,7 @@ for page in DEST.rglob("*.html"):
     if '<html lang="es"' in document:
         notice += " · Prototipo estudiantil - No es el sitio oficial de SPYA"
     banner = '<aside aria-label="Prototype notice" style="background:#172033;color:#fff;text-align:center;padding:12px 16px;font:600 14px/1.5 system-ui,sans-serif;">' + notice + '</aside>'
-    document, count = re.subn(r"(<body\\b[^>]*>)", lambda m: m.group(1) + banner, document, count=1, flags=re.I)
+    document, count = re.subn(r"(<body(?:\s[^>]*)?>)", lambda m: m.group(1) + banner, document, count=1, flags=re.I)
     if count != 1:
         raise RuntimeError(f"Missing body in {page}")
     page.write_text(document, encoding="utf-8")
